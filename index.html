@@ -238,10 +238,6 @@
 
     /* ── MOBITEL: hamburger CSS dolazi niže u @media bloku ── */
 
-    .logo span {
-      color: var(--lime);
-    }
-
     .nav {
       display: flex;
       align-items: center;
@@ -284,64 +280,16 @@
       color: var(--white);
     }
 
+    /* Strelice u headeru: neutralne u mirovanju (boja teksta), plave tek na hover */
+    .nav .nav-arrow {
+      stroke: currentColor;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.25s;
+    }
+
     .nav a:hover .nav-arrow {
       transform: rotate(0deg);
+      stroke: var(--neo-blue);
     }
-
-    /* ── HEADER SOCIJALNE IKONE (LinkedIn, Instagram) ──────────────────
-       Za uklanjanje: obriši ovaj CSS blok i <div class="header-social"> u HTML-u. */
-    .header-inner > nav { margin-left: auto; } /* nav + ikone stoje zajedno desno */
-
-    .header-social {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: 24px;   /* 14px kompenzira negativni margin navigacije + 10px zraka */
-      margin-right: -10px; /* rub ikone poravnat s desnim rubom sadržaja */
-    }
-
-    .header-social a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: rgba(255,255,255,0.7);
-      transition: color 0.25s, background 0.3s ease, border-color 0.3s ease;
-    }
-
-    .header-social a:hover { color: var(--white); }
-
-    .header-social svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .site-header.scrolled .header-social a {
-      color: rgba(10, 10, 10, 0.85);
-      background: rgba(255, 255, 255, 0.55);
-      border-color: rgba(10, 10, 10, 0.08);
-      box-shadow: 0 1px 2px rgba(10, 10, 10, 0.06);
-    }
-
-    .site-header.scrolled .header-social a:hover {
-      color: var(--black);
-      background: rgba(255, 255, 255, 0.92);
-    }
-
-    /* Na užim ekranima (tablet/mobitel) header je pretijesan — ikone su u izborniku/footeru */
-    @media (max-width: 899px) {
-      .header-social { display: none; }
-    }
-    /* ── /HEADER SOCIJALNE IKONE ─────────────────────────────────────── */
 
     /* ─────────────────────────────────────────────
        HAMBURGER GUMB (vidljiv samo na mobitelu)
@@ -421,7 +369,7 @@
       flex-direction: column;
       justify-content: flex-start;   /* centriranje rade auto margine niže — sigurno i kad sadržaj ne stane */
       align-items: flex-start;
-      padding: 84px clamp(28px, 8vw, 56px) 32px; /* gore ostaje mjesta za X */
+      padding: 18px clamp(28px, 8vw, 56px) 24px; /* gore je redak s X-om (isti razmak kao hamburger) */
       overflow-y: auto;
       overscroll-behavior: contain;
       /* Slide-in iz desna */
@@ -440,21 +388,28 @@
        (prije je nav bio "stisnut" na širinu najšire riječi pa su linije stajale na pola puta) */
     .mobile-menu > nav {
       width: 100%;
-      margin-top: auto;
+      margin-top: auto; /* ako ima viška visine, sadržaj se centrira; ako nema, kreće odmah ispod X-a */
     }
+
+    .mobile-menu > * { flex-shrink: 0; }
 
     /* Fix 2: X gumb unutar overlay-a — fiksiran gore desno */
     .mobile-menu-close {
-      position: absolute;      /* gore desno, točno preko hamburgera — X "zamijeni" ikonu */
+      position: sticky;        /* ostaje gore desno čak i ako se izbornik mora skrolati (mali ekrani, landscape) */
       top: 18px;               /* isti razmak kao padding headera na mobitelu */
-      right: var(--gutter);    /* isti desni rub kao hamburger */
+      z-index: 2;
+      align-self: flex-end;
+      /* desni rub poravnat s hamburgerom (header koristi --gutter, izbornik ima vlastiti padding) */
+      margin-right: calc(var(--gutter) - clamp(28px, 8vw, 56px));
+      margin-bottom: 8px;
       width: 44px;
       height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
+      background: var(--neo-blue); /* puna pozadina da sadržaj ne prosijava ispod X-a pri skrolanju */
       border: none;
+      border-radius: 50%;
       cursor: pointer;
       color: rgba(255,255,255,0.8);
       transition: color 0.2s;
@@ -496,7 +451,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 22px 0;
+      padding: 14px 0;
+      line-height: 1.2;
       font-family: var(--font-display);
       font-size: clamp(1.6rem, 7vw, 2.2rem);
       font-weight: 800;
@@ -534,7 +490,8 @@
     }
 
     .mobile-menu-nav--secondary a {
-      padding: 14px 0;
+      padding: 10px 0;
+      line-height: 1.4;
       font-family: var(--font-body);
       font-size: 0.85rem;
       font-weight: 600;
@@ -565,18 +522,24 @@
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s;
     }
 
-    .mobile-menu-nav a:hover {
-      color: var(--white);
+    @media (hover: hover) {
+      .mobile-menu-nav a:hover {
+        color: var(--white);
+      }
+
+      .mobile-menu-nav a:hover .mobile-nav-arrow {
+        transform: rotate(0deg);
+        stroke: var(--white);
+      }
     }
 
-    .mobile-menu-nav a:hover .mobile-nav-arrow {
-      transform: rotate(0deg);
-      stroke: var(--white);
+    .mobile-menu-nav a:active {
+      color: var(--white);
     }
 
     /* Fix 4: Jedan veliki lime CTA gumb umjesto sitnih socijalnih linkova */
     .mobile-menu-footer {
-      margin-top: 40px;
+      margin-top: 24px;
       margin-bottom: auto;
       width: 100%;
       opacity: 0;
@@ -1926,7 +1889,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
 
-      <a href="#hero" class="logo">Danijel<span>.</span>Kovačević</a>
+      <a href="#hero" class="logo">Danijel Kovačević</a>
 
       <!-- Desktop navigacija -->
       <nav aria-label="Glavni izbornik">
@@ -1936,24 +1899,6 @@
           <li><a href="#kontakt"><span>Kontakt</span><svg class="nav-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
         </ul>
       </nav>
-
-      <!-- HEADER SOCIJALNE IKONE — za uklanjanje obriši cijeli ovaj div (i CSS blok "HEADER SOCIJALNE IKONE") -->
-      <div class="header-social">
-        <a href="https://www.linkedin.com/in/danijel-kovacevic-design/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-        <a href="https://www.instagram.com/uvod_u_danijel_k/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24">
-            <rect x="2" y="2" width="20" height="20" rx="5"/>
-            <circle cx="12" cy="12" r="4.5"/>
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-          </svg>
-        </a>
-      </div>
 
       <!-- Hamburger gumb (vidljiv samo na mobitelu) -->
       <button class="hamburger" id="hamburgerBtn" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobileMenu">
@@ -2583,7 +2528,7 @@
 
         <!-- Brand -->
         <div class="footer-brand">
-          <a href="#hero" class="logo">Danijel<span>.</span>Kovačević</a>
+          <a href="#hero" class="logo">Danijel Kovačević</a>
           <p class="footer-tagline">Grafički &amp; web dizajner</p>
           <p class="footer-tagline footer-location">Nova Gradiška, Hrvatska</p>
         </div>
