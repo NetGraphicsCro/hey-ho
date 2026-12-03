@@ -288,6 +288,61 @@
       transform: rotate(0deg);
     }
 
+    /* ── HEADER SOCIJALNE IKONE (LinkedIn, Instagram) ──────────────────
+       Za uklanjanje: obriši ovaj CSS blok i <div class="header-social"> u HTML-u. */
+    .header-inner > nav { margin-left: auto; } /* nav + ikone stoje zajedno desno */
+
+    .header-social {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 24px;   /* 14px kompenzira negativni margin navigacije + 10px zraka */
+      margin-right: -10px; /* rub ikone poravnat s desnim rubom sadržaja */
+    }
+
+    .header-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.25s, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-social a:hover { color: var(--white); }
+
+    .header-social svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .site-header.scrolled .header-social a {
+      color: rgba(10, 10, 10, 0.85);
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(10, 10, 10, 0.08);
+      box-shadow: 0 1px 2px rgba(10, 10, 10, 0.06);
+    }
+
+    .site-header.scrolled .header-social a:hover {
+      color: var(--black);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Na užim ekranima (tablet/mobitel) header je pretijesan — ikone su u izborniku/footeru */
+    @media (max-width: 899px) {
+      .header-social { display: none; }
+    }
+    /* ── /HEADER SOCIJALNE IKONE ─────────────────────────────────────── */
+
     /* ─────────────────────────────────────────────
        HAMBURGER GUMB (vidljiv samo na mobitelu)
     ───────────────────────────────────────────── */
@@ -364,9 +419,11 @@
       z-index: 200;
       background: var(--neo-blue);
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;   /* centriranje rade auto margine niže — sigurno i kad sadržaj ne stane */
       align-items: flex-start;
-      padding: 0 clamp(28px, 8vw, 56px);
+      padding: 84px clamp(28px, 8vw, 56px) 32px; /* gore ostaje mjesta za X */
+      overflow-y: auto;
+      overscroll-behavior: contain;
       /* Slide-in iz desna */
       transform: translateX(100%);
       visibility: hidden; /* zatvoren izbornik nije dohvatljiv tipkovnicom ni čitačima ekrana */
@@ -379,21 +436,28 @@
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
     }
 
+    /* nav zauzima punu širinu — time se i linije između stavki protežu do kraja
+       (prije je nav bio "stisnut" na širinu najšire riječi pa su linije stajale na pola puta) */
+    .mobile-menu > nav {
+      width: 100%;
+      margin-top: auto;
+    }
+
     /* Fix 2: X gumb unutar overlay-a — fiksiran gore desno */
     .mobile-menu-close {
-      position: static;        /* više nije fiksiran u kut — teče s ostalim sadržajem */
-      align-self: flex-start;  /* poravnat uz lijevu stranu flex-columna */
+      position: absolute;      /* gore desno, točno preko hamburgera — X "zamijeni" ikonu */
+      top: 18px;               /* isti razmak kao padding headera na mobitelu */
+      right: var(--gutter);    /* isti desni rub kao hamburger */
       width: 44px;
       height: 44px;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       background: transparent;
       border: none;
       cursor: pointer;
       color: rgba(255,255,255,0.8);
       transition: color 0.2s;
-      margin-bottom: 16px;     /* razmak između X i prvog nav linka */
       padding: 0;
     }
 
@@ -454,6 +518,7 @@
     .mobile-menu.is-open .mobile-menu-nav li:nth-child(1) a { transition-delay: 0.08s; }
     .mobile-menu.is-open .mobile-menu-nav li:nth-child(2) a { transition-delay: 0.14s; }
     .mobile-menu.is-open .mobile-menu-nav li:nth-child(3) a { transition-delay: 0.20s; }
+    .mobile-menu.is-open .mobile-menu-nav li:nth-child(4) a { transition-delay: 0.26s; }
 
     /* Sekundarna lista (LinkedIn/Instagram) — isti sustav, manji format */
     .mobile-menu-nav--secondary {
@@ -483,8 +548,8 @@
       height: 15px;
     }
 
-    .mobile-menu.is-open .mobile-menu-nav--secondary li:nth-child(1) a { transition-delay: 0.26s; }
-    .mobile-menu.is-open .mobile-menu-nav--secondary li:nth-child(2) a { transition-delay: 0.32s; }
+    .mobile-menu.is-open .mobile-menu-nav--secondary li:nth-child(1) a { transition-delay: 0.32s; }
+    .mobile-menu.is-open .mobile-menu-nav--secondary li:nth-child(2) a { transition-delay: 0.38s; }
 
     /* Strelica — dijagonalna u mirovanju, "izravna se" na hover */
     .mobile-nav-arrow {
@@ -512,10 +577,11 @@
     /* Fix 4: Jedan veliki lime CTA gumb umjesto sitnih socijalnih linkova */
     .mobile-menu-footer {
       margin-top: 40px;
+      margin-bottom: auto;
       width: 100%;
       opacity: 0;
       transform: translateY(10px);
-      transition: opacity 0.35s ease 0.3s, transform 0.35s ease 0.3s;
+      transition: opacity 0.35s ease 0.44s, transform 0.35s ease 0.44s;
     }
 
     .mobile-menu.is-open .mobile-menu-footer {
@@ -1496,6 +1562,12 @@
 
     .form-status.success { color: var(--dark-gray); }
     .form-status.error { color: #d64545; }
+    .form-status a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
 
     /* ─────────────────────────────────────────────
        FOOTER
@@ -1865,6 +1937,24 @@
         </ul>
       </nav>
 
+      <!-- HEADER SOCIJALNE IKONE — za uklanjanje obriši cijeli ovaj div (i CSS blok "HEADER SOCIJALNE IKONE") -->
+      <div class="header-social">
+        <a href="https://www.linkedin.com/in/danijel-kovacevic-design/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/uvod_u_danijel_k/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </div>
+
       <!-- Hamburger gumb (vidljiv samo na mobitelu) -->
       <button class="hamburger" id="hamburgerBtn" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobileMenu">
         <span class="hamburger-bar"></span>
@@ -1906,6 +1996,12 @@
             <svg class="mobile-nav-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </li>
+        <li>
+          <a href="#" data-contact="whatsapp" data-mode="open">
+            WhatsApp
+            <svg class="mobile-nav-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </li>
       </ul>
       <ul class="mobile-menu-nav mobile-menu-nav--secondary">
         <li>
@@ -1923,7 +2019,7 @@
       </ul>
     </nav>
     <div class="mobile-menu-footer">
-      <a href="mailto:kovacevicdanijel@yahoo.com" class="mobile-menu-cta">Pošalji e-mail</a>
+      <a href="#" class="mobile-menu-cta" data-contact="email" data-mode="open">Pošalji e-mail</a>
     </div>
   </div>
 
@@ -2502,14 +2598,24 @@
         <div class="footer-social">
 
           <!-- E-mail — klik kopira adresu u clipboard, tooltip potvrđuje -->
-          <button type="button" class="social-pill social-pill--copy" id="emailCopyBtn" aria-label="Kopiraj e-mail adresu">
+          <button type="button" class="social-pill social-pill--copy" data-contact="email" data-mode="auto" aria-label="Kopiraj e-mail adresu">
             <svg viewBox="0 0 24 24" stroke-width="1.5"
                  stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2"/>
               <path d="M2 7l10 7 10-7"/>
             </svg>
             E-mail
-            <span class="email-tooltip" id="emailTooltip" aria-hidden="true">E-mail kopiran!</span>
+            <span class="email-tooltip" aria-hidden="true">E-mail kopiran!</span>
+          </button>
+
+          <!-- Mobitel — na računalu kopira broj, na mobitelu otvara biranje broja -->
+          <button type="button" class="social-pill social-pill--copy" data-contact="phone" data-mode="auto" aria-label="Kopiraj broj mobitela">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Mobitel
+            <span class="email-tooltip" aria-hidden="true">Broj kopiran!</span>
           </button>
 
           <!-- LinkedIn -->
@@ -2640,6 +2746,19 @@
       });
     }
 
+    /* Poruka greške u formi s linkom na izravan e-mail (link koristi isti mehanizam kao footer gumb) */
+    function showFormError(status) {
+      status.className = 'form-status error';
+      status.textContent = 'Poruka nije poslana. Pokušaj ponovno ili ';
+      const link = document.createElement('a');
+      link.href = '#';
+      link.dataset.contact = 'email';
+      link.dataset.mode = 'auto';
+      link.textContent = 'pošalji e-mail izravno';
+      status.appendChild(link);
+      status.appendChild(document.createTextNode('.'));
+    }
+
     /* ── Kontakt forma (Web3Forms) — šalje bez napuštanja stranice ── */
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
@@ -2674,12 +2793,10 @@
             status.className = 'form-status success';
             contactForm.reset();
           } else {
-            status.textContent = 'Nešto nije u redu. Pokušaj ponovno ili pošalji mail izravno.';
-            status.className = 'form-status error';
+            showFormError(status);
           }
         } catch (error) {
-          status.textContent = 'Nešto nije u redu. Pokušaj ponovno ili pošalji mail izravno.';
-          status.className = 'form-status error';
+          showFormError(status);
         } finally {
           submitBtn.disabled = false;
         }
@@ -2699,34 +2816,83 @@
 
     reveals.forEach(el => revealObs.observe(el));
 
-    /* ── E-mail copy to clipboard ── */
-    const emailCopyBtn = document.getElementById('emailCopyBtn');
-    const emailTooltip = document.getElementById('emailTooltip');
-    if (emailCopyBtn && emailTooltip) {
-      let tooltipTimer;
-      emailCopyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('kovacevicdanijel@yahoo.com').then(() => {
-          emailTooltip.classList.add('is-visible');
-          clearTimeout(tooltipTimer);
-          tooltipTimer = setTimeout(() => {
-            emailTooltip.classList.remove('is-visible');
-          }, 2200);
-        }).catch(() => {
-          /* Fallback za starije browsere */
-          const ta = document.createElement('textarea');
-          ta.value = 'kovacevicdanijel@yahoo.com';
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          emailTooltip.classList.add('is-visible');
-          clearTimeout(tooltipTimer);
-          tooltipTimer = setTimeout(() => {
-            emailTooltip.classList.remove('is-visible');
-          }, 2200);
-        });
+    /* ── Kontakt podaci: e-mail, mobitel, WhatsApp ──────────────────────────
+       Ne stoje u HTML-u kao cijeli tekst, nego se slažu tek pri kliku — jednostavni
+       botovi koji skeniraju kod ih tako ne pronalaze.
+       Na računalu klik KOPIRA u clipboard, na mobitelu OTVARA aplikaciju
+       (pošta, biranje broja, WhatsApp). WhatsApp se uvijek otvara. */
+    const EMAIL = ['kovacevicdanijel', 'yahoo.com'];   // [ime, domena]
+    /* ⚠️ LAŽNI BROJ — zamijeni svojim. Dijelovi su proizvoljni (samo za čitljiv ispis),
+          pozivni broj za Hrvatsku ostaje '+385', a broj ide bez početne nule. */
+    const PHONE = ['+385', '95', '512', '6657'];
+
+    const contactText = {
+      email:    () => EMAIL.join('@'),
+      phone:    () => PHONE.join(' '),
+      whatsapp: () => PHONE.join(' ')
+    };
+    const phoneDigits = () => PHONE.join('').replace(/\D/g, '');
+    const isTouchDevice = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    function openContact(type) {
+      if (type === 'email')    window.location.href = 'mailto:' + contactText.email();
+      if (type === 'phone')    window.location.href = 'tel:+' + phoneDigits();
+      if (type === 'whatsapp') window.open('https://wa.me/' + phoneDigits(), '_blank', 'noopener');
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        /* Fallback za starije browsere */
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { /* ignorirano */ }
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    const copiedTimers = new WeakMap();
+    function flashCopied(el) {
+      clearTimeout(copiedTimers.get(el));
+      const tip = el.querySelector('.email-tooltip');
+      if (tip) {
+        tip.classList.add('is-visible');
+        copiedTimers.set(el, setTimeout(() => tip.classList.remove('is-visible'), 2200));
+      } else {
+        /* Element bez tooltipa (npr. link u poruci greške) — kratko promijeni tekst */
+        if (!el.dataset.label) el.dataset.label = el.textContent;
+        el.textContent = el.dataset.contact === 'phone' ? 'Broj kopiran!' : 'E-mail kopiran!';
+        copiedTimers.set(el, setTimeout(() => { el.textContent = el.dataset.label; }, 2200));
+      }
+    }
+
+    document.addEventListener('click', async (e) => {
+      const el = e.target.closest('[data-contact]');
+      if (!el) return;
+      e.preventDefault();
+      const type = el.dataset.contact;
+      const mode = el.dataset.mode || 'auto';
+
+      if (type === 'whatsapp' || mode === 'open' || (mode === 'auto' && isTouchDevice())) {
+        openContact(type);
+        return;
+      }
+      const copied = await copyText(contactText[type]());
+      if (copied) flashCopied(el); else openContact(type);
+    });
+
+    /* Na dodirnim uređajima gumbi otvaraju aplikaciju, pa i čitači ekrana trebaju čuti tu radnju */
+    if (isTouchDevice()) {
+      document.querySelectorAll('[data-contact][data-mode="auto"]').forEach(el => {
+        el.setAttribute('aria-label', el.dataset.contact === 'phone' ? 'Nazovi' : 'Pošalji e-mail');
       });
     }
 
@@ -3041,7 +3207,9 @@
       /* Klik na link — zatvori meni i smooth-scrollaj na sekciju */
       links.forEach(link => {
         link.addEventListener('click', (e) => {
-          const target = document.querySelector(link.getAttribute('href'));
+          const href = link.getAttribute('href');
+          if (!href || href.charAt(0) !== '#' || href === '#') return; // vanjski linkovi nemaju sekciju za scroll
+          const target = document.querySelector(href);
           closeMenu();
           if (target) {
             e.preventDefault();
