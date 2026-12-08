@@ -1513,6 +1513,10 @@
 
     .contact-line .word-dark { color: var(--dark-gray); }
     .contact-line .word-accent { color: var(--lime); }
+    /* Uski mobiteli (npr. 360 px): širi font naslova (Archivo Black) ne smije izaći iz ekrana */
+    @media (max-width: 430px) {
+      .contact-line { font-size: min(2.6rem, 10vw); }
+    }
 
     .contact-sub {
       font-size: 1.05rem;
