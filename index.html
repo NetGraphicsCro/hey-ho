@@ -80,6 +80,9 @@
   }
   </script>
 
+  <!-- Hero slika: skida se odmah, s najvišim prioritetom (bez ovoga se otkrije tek kad parser stigne do <img>) -->
+  <link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high" crossorigin="anonymous" />
+
   <!-- Inter je self-hostan (assets/fonts): radi na svakom računalu, bez Googlea -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -2044,7 +2047,7 @@
   ══════════════════════════════════════════ -->
   <section class="hero" id="hero">
 
-    <img class="hero-bg" src="assets/images/hero.webp" alt="" aria-hidden="true" crossorigin="anonymous" />
+    <img class="hero-bg" src="assets/images/hero.webp" alt="" aria-hidden="true" crossorigin="anonymous" fetchpriority="high" />
 
     <canvas id="lensCanvas"></canvas>
 
